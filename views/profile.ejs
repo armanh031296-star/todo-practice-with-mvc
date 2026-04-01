@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Document</title>
+    <link rel="stylesheet" href="/stylesheets/style.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="main-nav">
+         <a href="/" data-action="logout" id="<%=user.id%>">logout</a>
+        </nav>
+        
+    </header>
+    
+    <div class="main-container">
+        <div class="profile-box">
+           <p>name: <%=user.name%></p>
+           <p>email: <%=user.email%></p>
+            
+        </div>
+
+        <div class="create-todo">
+            <form action="/api/todos" method="post">
+                <input type="text" name="title" placeholder="title">
+                <input type="text" name="userID" value="<%=user.id%>" style="display: none;">
+                <button>add todo</button>
+            </form>
+
+        </div>
+
+        <div class="todo-box">
+            <ul>
+                <%userTodos.forEach((todo)=>{%>
+                    <li>
+                    <p><%=todo.title%></p>
+
+                    <div id="editvalue-<%=todo.postID%>" class="none">
+                    <input type="text" value="<%=todo.title%>"  id="<%=todo.postID%>">
+                    <button data-action="send" id="<%=todo.postID%>">send</button>
+                    </div>
+                    
+                    <button data-action="edit" id="<%=todo.postID%>">edit</button>
+                    <button data-action="delete" id="<%=todo.postID%>">delete</button>
+                </li>
+
+
+               <% })%>
+                
+            </ul>
+
+
+        </div>
+
+    </div>
+    <script src="/javascripts/index.js"></script>
+    
+</body>
+</html>
